@@ -281,3 +281,22 @@ select:focus, input:focus, textarea:focus { outline: 2px solid var(--accent); bo
 .mockup-note { margin-top: 18px; font-size: 14px; color: var(--tekst-zacht); }
 .cta-band { background: var(--steen-donker); color: #fff; padding: 80px 0; text-align: center; }
 .cta-band p { color: rgba(255,255,255,.7); margin: 12px 0 28px; }
+
+/* ===== Over ons ===== */
+.over-ons { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; }
+.over-foto { position: relative; margin: 0; }
+.over-foto img {
+  display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%;
+  border-radius: var(--radius); position: relative; z-index: 1;
+  box-shadow: 0 30px 60px rgba(0,0,0,.15);
+}
+.over-swatch {
+  position: absolute; width: 55%; height: 70%; right: -28px; bottom: -28px; border-radius: var(--radius);
+  background: radial-gradient(circle at 30% 30%, #6f6c66 0 2px, transparent 3px) 0 0/14px 14px,
+              radial-gradient(circle at 70% 60%, #d9d5cc 0 1.5px, transparent 2.5px) 0 0/11px 11px, #8e8a82;
+}
+.over-tekst h2 { margin-bottom: 16px; }
+.over-punten { list-style: none; margin: 28px 0 34px; display: grid; gap: 14px; }
+.over-punten li { padding-left: 18px; border-left: 3px solid var(--accent); color: var(--tekst-zacht); font-size: 16px; }
+.over-punten strong { display: block; font-family: var(--font-kop); color: var(--tekst); font-size: 17px; }
+#contact { background: var(--zand); }
