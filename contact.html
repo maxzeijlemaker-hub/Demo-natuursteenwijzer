@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Natuursteenwijzer</title>
+  <meta name="description" content="Neem contact op met Natuursteenwijzer voor persoonlijk advies over natuursteen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATIE ===== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark"></span>
+        Natuursteen<strong>wijzer</strong>
+      </a>
+      <nav>
+        <a href="index.html#soorten">Steensoorten</a>
+        <a href="index.html#toepassingen">Toepassingen</a>
+        <a href="index.html#keuzehulp">Keuzehulp</a>
+        <a href="index.html#onderhoud">Onderhoud</a>
+        <a href="renovaties.html">Voor &amp; na</a>
+        <a href="index.html#over-ons">Over ons</a>
+        <a href="contact.html" class="btn btn-small" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== CONTACT-HERO ===== -->
+  <section class="contact-hero">
+    <div class="container contact-hero-inner">
+      <div class="contact-hero-text">
+        <h1>Wat kunnen we voor je doen?</h1>
+        <p class="lead">Twijfel je tussen graniet en marmer, wil je je terras laten opknappen of gewoon even sparren over je keukenblad? Neem contact met ons op. We denken graag met je mee.</p>
+
+        <div class="advice-card">
+          <div>
+            <h3>Advies nodig?</h3>
+            <p>Doe de gratis keuzehulp en ontdek in drie vragen welke steen bij je past.</p>
+          </div>
+          <a href="index.html#keuzehulp" class="btn btn-3d">Start de keuzehulp →</a>
+        </div>
+
+        <div class="contact-buttons">
+          <a href="mailto:info@natuursteenwijzer.nl" class="btn-outline-3d">Mail ons: info@natuursteenwijzer.nl</a>
+          <a href="#formulier" class="btn-outline-3d">Plan een adviesgesprek</a>
+        </div>
+
+        <div class="social-buttons">
+          <a href="#" class="btn-square" aria-label="LinkedIn">in</a>
+          <a href="#" class="btn-square" aria-label="Instagram">IG</a>
+          <a href="#" class="btn-square" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+
+      <figure class="contact-photo">
+        <img src="images/team.jpg" alt="Het team van Natuursteenwijzer">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== FORMULIER ===== -->
+  <section id="formulier" class="section">
+    <div class="container contact">
+      <div>
+        <p class="eyebrow">Stel je vraag</p>
+        <h2>Vertel ons over je project</h2>
+        <p class="lead">Hoe meer we weten, hoe beter ons advies. Een foto of de afmetingen helpen ons al een heel eind op weg.</p>
+        <ul class="over-punten">
+          <li><strong>1. Je stuurt je vraag</strong>Via het formulier, de mail of WhatsApp.</li>
+          <li><strong>2. Wij nemen contact op</strong>We bellen of mailen je terug om je project te bespreken.</li>
+          <li><strong>3. Je krijgt advies op maat</strong>Een eerlijk advies over steensoort, afwerking en onderhoud.</li>
+        </ul>
+      </div>
+
+      <form class="contact-form" onsubmit="event.preventDefault(); this.querySelector('.form-note').hidden = false;">
+        <input type="text" placeholder="Je naam" required>
+        <input type="email" placeholder="Je e-mailadres" required>
+        <input type="tel" placeholder="Je telefoonnummer (optioneel)">
+        <select required>
+          <option value="">Waar gaat je vraag over?</option>
+          <option>Nieuwe natuursteen kiezen</option>
+          <option>Renovatie of herstel</option>
+          <option>Onderhoud en reiniging</option>
+          <option>Iets anders</option>
+        </select>
+        <textarea rows="5" placeholder="Vertel kort over je project" required></textarea>
+        <button type="submit" class="btn btn-3d">Verstuur je vraag →</button>
+        <p class="form-note" hidden>Dit formulier is nog een voorbeeld en verstuurt nog niets.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Natuursteenwijzer</span>
+      <span>Onafhankelijk advies over natuursteen</span>
+    </div>
+  </footer>
+</body>
+</html>

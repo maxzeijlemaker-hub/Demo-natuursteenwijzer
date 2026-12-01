@@ -330,3 +330,55 @@ select:focus, input:focus, textarea:focus { outline: 2px solid var(--accent); bo
 .over-punten li { padding-left: 18px; border-left: 3px solid var(--accent); color: var(--tekst-zacht); font-size: 16px; }
 .over-punten strong { display: block; font-family: var(--font-kop); color: var(--tekst); font-size: 17px; }
 #contact { background: var(--zand); }
+
+/* ===== Contactpagina ===== */
+.contact-hero {
+  position: relative; overflow: hidden;
+  background: var(--steen-donker); color: #fff;
+  padding: 110px 0 120px;
+}
+/* Zachte cirkels op de achtergrond, zoals natuurlijke steentekening */
+.contact-hero::before, .contact-hero::after {
+  content: ""; position: absolute; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.06); background: rgba(255,255,255,.025);
+}
+.contact-hero::before { width: 900px; height: 900px; left: 38%; top: -380px; }
+.contact-hero::after  { width: 700px; height: 700px; left: -260px; bottom: -420px; }
+.contact-hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 70px; align-items: center; }
+.contact-hero h1 { color: #fff; }
+.contact-hero .lead { color: rgba(255,255,255,.82); margin-bottom: 36px; }
+
+.advice-card {
+  background: #fff; color: var(--tekst);
+  border-radius: 18px; padding: 24px 26px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  box-shadow: 0 6px 0 rgba(0,0,0,.18);
+  max-width: 600px;
+}
+.advice-card h3 { font-size: 21px; font-weight: 700; margin-bottom: 4px; }
+.advice-card p { font-size: 15px; color: var(--tekst-zacht); }
+.advice-card .btn { white-space: nowrap; flex-shrink: 0; }
+
+/* Knoppen met een "3D"-onderrand */
+.btn-3d { border-radius: 12px; box-shadow: 0 4px 0 var(--accent-donker); }
+.btn-3d:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--accent-donker); }
+
+.contact-buttons { display: flex; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
+.btn-outline-3d, .btn-square {
+  font-family: var(--font-kop); font-weight: 600; font-size: 15px; color: #fff;
+  border: 1.5px solid rgba(255,255,255,.35); border-radius: 12px;
+  box-shadow: 0 4px 0 rgba(255,255,255,.12);
+  transition: transform .15s, box-shadow .15s, background .2s;
+}
+.btn-outline-3d { padding: 14px 22px; }
+.btn-outline-3d:hover, .btn-square:hover { background: rgba(255,255,255,.08); transform: translateY(2px); box-shadow: 0 2px 0 rgba(255,255,255,.12); }
+
+.social-buttons { display: flex; gap: 12px; margin-top: 22px; }
+.btn-square { width: 48px; height: 48px; display: grid; place-items: center; font-size: 13px; }
+
+.contact-photo { margin: 0; }
+.contact-photo img {
+  display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 30%;
+  border-radius: 48px; box-shadow: 0 30px 60px rgba(0,0,0,.35);
+}
+#formulier .contact-form select { color: var(--tekst-zacht); }
