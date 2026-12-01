@@ -7,7 +7,8 @@
   <meta name="description" content="Natuursteenwijzer helpt je de juiste natuursteen te kiezen voor keuken, vloer, badkamer en tuin.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,8 +17,8 @@
   <header class="nav">
     <div class="container nav-inner">
       <a href="#" class="logo">
-        <span class="logo-mark"></span>
-        Natuursteen<strong>wijzer</strong>
+        <img src="images/logo-mark.svg" class="logo-mark" alt="" width="40" height="40">
+        <span class="logo-text">natuursteen<strong>wijzer</strong></span>
       </a>
       <nav>
         <a href="#soorten">Steensoorten</a>
@@ -156,40 +157,37 @@
   </section>
 
   <!-- ===== KEUZEHULP ===== -->
-  <section id="keuzehulp" class="section">
+  <section id="keuzehulp" class="section section-tinted">
     <div class="container keuzehulp">
       <div>
         <p class="eyebrow">Keuzehulp</p>
-        <h2>In drie vragen naar een advies</h2>
-        <p class="lead">Beantwoord de vragen en zie direct welke steensoort het best bij jouw situatie past.</p>
+        <h2>Jouw droomsteen begint met één vraag.</h2>
+        <p class="lead">Drie korte vragen en je ziet direct welke steensoort bij jou past. Kost je nog geen minuut.</p>
       </div>
 
-      <form class="quiz" id="quiz">
-        <label>1. Waar komt de steen?
-          <select name="plek">
-            <option value="keuken">Keuken</option>
-            <option value="badkamer">Badkamer</option>
-            <option value="vloer">Vloer binnen</option>
-            <option value="buiten">Buiten</option>
-          </select>
-        </label>
-        <label>2. Hoeveel onderhoud vind je acceptabel?
-          <select name="onderhoud">
-            <option value="laag">Zo weinig mogelijk</option>
-            <option value="middel">Af en toe is prima</option>
-            <option value="hoog">Maakt me niet uit</option>
-          </select>
-        </label>
-        <label>3. Welke uitstraling zoek je?
-          <select name="stijl">
-            <option value="strak">Strak en modern</option>
-            <option value="luxe">Luxe en chique</option>
-            <option value="warm">Warm en natuurlijk</option>
-          </select>
-        </label>
-        <button type="submit" class="btn">Toon mijn advies</button>
-        <div class="result" id="result" hidden></div>
-      </form>
+      <div class="quiz" id="quiz" aria-live="polite">
+        <div class="quiz-top">
+          <img src="images/logo-mark.svg" alt="" width="34" height="34">
+          <span id="quiz-count">Vraag 1 van 3</span>
+        </div>
+        <div class="quiz-progress"><span></span><span></span><span></span></div>
+        <div id="quiz-step">
+          <p class="quiz-cheer" id="quiz-cheer">Leuk dat je begint!</p>
+          <h3 class="quiz-q" id="quiz-q"></h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <p class="quiz-hint" id="quiz-hint" hidden>Kies eerst een antwoord.</p>
+          <button type="button" class="btn quiz-next" id="quiz-next">Volgende vraag</button>
+        </div>
+        <div class="quiz-result" id="quiz-result" hidden>
+          <p class="quiz-cheer">Gekozen! Daar ga je nog jaren blij van worden.</p>
+          <h3 class="quiz-q" id="quiz-advies"></h3>
+          <p id="quiz-uitleg"></p>
+          <div class="quiz-result-buttons">
+            <a href="contact.html" class="btn">Bespreek dit advies</a>
+            <button type="button" class="btn-link" id="quiz-restart">Opnieuw beginnen</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -247,31 +245,66 @@
   </footer>
 
   <script>
-    // Simpele keuzehulp: kiest een steensoort op basis van de antwoorden
-    document.getElementById('quiz').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const plek = this.plek.value;
-      const onderhoud = this.onderhoud.value;
-      const stijl = this.stijl.value;
+    // Keuzehulp: drie vragen, stap voor stap, met een compliment per stap
+    (function () {
+      var vragen = [
+        { key: 'plek', vraag: 'Waar komt jouw nieuwe steen?', cheer: 'Leuk dat je begint!',
+          opties: [['keuken','Keuken'],['badkamer','Badkamer'],['vloer','Vloer'],['buiten','Tuin & terras']] },
+        { key: 'onderhoud', vraag: 'Hoeveel onderhoud vind je oké?', cheer: 'Goed bezig! Je bent al op weg.',
+          opties: [['laag','Zo weinig mogelijk'],['middel','Af en toe is prima'],['hoog','Maakt me niet uit']] },
+        { key: 'stijl', vraag: 'Welke sfeer past bij jou?', cheer: 'Nog één vraag en je ziet jouw advies.',
+          opties: [['strak','Strak & modern'],['luxe','Luxe & chique'],['warm','Warm & natuurlijk']] }
+      ];
+      var stap = 0, antwoorden = {};
+      var el = function (id) { return document.getElementById(id); };
+      var balken = document.querySelectorAll('.quiz-progress span');
 
-      let advies = 'Graniet';
-      let uitleg = 'sterk, onderhoudsarm en geschikt voor bijna elke plek.';
-
-      if (stijl === 'luxe' && onderhoud === 'hoog' && plek !== 'buiten') {
-        advies = 'Marmer'; uitleg = 'de meest luxe uitstraling, als je de extra zorg geen probleem vindt.';
-      } else if (stijl === 'luxe') {
-        advies = 'Kwartsiet'; uitleg = 'de look van marmer, maar veel harder en makkelijker in onderhoud.';
-      } else if (stijl === 'warm' && plek !== 'keuken') {
-        advies = plek === 'buiten' ? 'Leisteen' : 'Travertin';
-        uitleg = 'een warme, natuurlijke uitstraling die goed past bij deze plek.';
-      } else if (plek === 'buiten' || plek === 'vloer') {
-        advies = 'Belgisch hardsteen'; uitleg = 'klassiek, slijtvast en heel geschikt voor vloeren en buiten.';
+      function toon() {
+        var v = vragen[stap];
+        el('quiz-count').textContent = 'Vraag ' + (stap + 1) + ' van ' + vragen.length;
+        el('quiz-cheer').textContent = v.cheer;
+        el('quiz-q').textContent = v.vraag;
+        el('quiz-hint').hidden = true;
+        el('quiz-next').textContent = stap === vragen.length - 1 ? 'Toon mijn advies' : 'Volgende vraag';
+        balken.forEach(function (b, i) { b.classList.toggle('klaar', i < stap); });
+        var box = el('quiz-options'); box.innerHTML = '';
+        box.classList.toggle('drie', v.opties.length === 3);
+        v.opties.forEach(function (o) {
+          var knop = document.createElement('button');
+          knop.type = 'button'; knop.className = 'quiz-option'; knop.textContent = o[1];
+          if (antwoorden[v.key] === o[0]) knop.classList.add('gekozen');
+          knop.addEventListener('click', function () {
+            antwoorden[v.key] = o[0];
+            box.querySelectorAll('.quiz-option').forEach(function (k) { k.classList.remove('gekozen'); });
+            knop.classList.add('gekozen'); el('quiz-hint').hidden = true;
+          });
+          box.appendChild(knop);
+        });
       }
 
-      const result = document.getElementById('result');
-      result.innerHTML = '<strong>Ons advies: ' + advies + '</strong><br>' + advies + ' biedt ' + uitleg;
-      result.hidden = false;
-    });
+      function advies() {
+        var p = antwoorden.plek, o = antwoorden.onderhoud, s = antwoorden.stijl;
+        var a = 'Graniet', u = 'Sterk, onderhoudsarm en geschikt voor bijna elke plek.';
+        if (s === 'luxe' && o === 'hoog' && p !== 'buiten') { a = 'Marmer'; u = 'De meest luxe uitstraling, als je de extra zorg geen probleem vindt.'; }
+        else if (s === 'luxe') { a = 'Kwartsiet'; u = 'De look van marmer, maar veel harder en makkelijker in onderhoud.'; }
+        else if (s === 'warm' && p !== 'keuken') { a = p === 'buiten' ? 'Leisteen' : 'Travertin'; u = 'Een warme, natuurlijke uitstraling die perfect past bij deze plek.'; }
+        else if (p === 'buiten' || p === 'vloer') { a = 'Belgisch hardsteen'; u = 'Klassiek, slijtvast en heel geschikt voor vloeren en buiten.'; }
+        balken.forEach(function (b) { b.classList.add('klaar'); });
+        el('quiz-count').textContent = 'Klaar!';
+        el('quiz-advies').textContent = 'Jouw match: ' + a;
+        el('quiz-uitleg').textContent = u;
+        el('quiz-step').hidden = true; el('quiz-result').hidden = false;
+      }
+
+      el('quiz-next').addEventListener('click', function () {
+        if (!antwoorden[vragen[stap].key]) { el('quiz-hint').hidden = false; return; }
+        if (stap < vragen.length - 1) { stap++; toon(); } else { advies(); }
+      });
+      el('quiz-restart').addEventListener('click', function () {
+        stap = 0; antwoorden = {}; el('quiz-result').hidden = true; el('quiz-step').hidden = false; toon();
+      });
+      toon();
+    })();
   </script>
 </body>
 </html>
