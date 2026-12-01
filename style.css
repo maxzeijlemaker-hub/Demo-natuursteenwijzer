@@ -87,7 +87,37 @@ a { color: inherit; text-decoration: none; }
 .nav nav a.active { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 
 /* ===== Hero ===== */
-.hero { background: var(--zand); padding: 100px 0 110px; overflow: hidden; }
+/* Hero met achtergrondvideo */
+.hero-stage { position: relative; background: var(--steen-donker); }
+.hero-spacer { height: 45vh; } /* zo lang blijft de video staan tijdens het scrollen */
+.hero-bg {
+  position: sticky; top: 76px;
+  height: calc(100vh - 76px); min-height: 620px;
+  overflow: hidden;
+}
+.hero-bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(24,22,19,.78) 0%, rgba(24,22,19,.5) 50%, rgba(24,22,19,.15) 100%);
+}
+.hero {
+  position: relative; z-index: 1;
+  margin-top: calc(-100vh + 76px);
+  min-height: calc(100vh - 76px);
+  display: flex; align-items: center;
+  padding: 60px 0;
+}
+@media (max-height: 696px) { .hero { margin-top: -620px; min-height: 620px; } }
+.hero .hero-inner { width: 100%; }
+.hero h1 { color: #fff; }
+.hero .lead { color: rgba(255,255,255,.85); }
+.hero .eyebrow { color: #e3bf94; }
+.hero .btn-ghost { color: #fff; border-color: rgba(255,255,255,.8); }
+.hero .btn-ghost:hover { background: #fff; color: var(--tekst); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg video { display: none; }
+  .hero-bg { background: url("video/hero-poster.jpg") center / cover; }
+}
 .hero-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
 .hero-buttons { display: flex; gap: 14px; margin-top: 34px; }
 

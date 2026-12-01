@@ -32,6 +32,14 @@
   </header>
 
   <!-- ===== HERO ===== -->
+  <div class="hero-stage">
+    <!-- Achtergrondvideo: stil, in een loop, blijft even staan tijdens het scrollen -->
+    <div class="hero-bg" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg">
+        <source src="video/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-text">
@@ -40,8 +48,8 @@
         <p class="lead">Graniet, marmer, hardsteen of leisteen? Wij zetten de eigenschappen,
           toepassingen en het onderhoud overzichtelijk naast elkaar, zodat jij met vertrouwen kiest.</p>
         <div class="hero-buttons">
-          <a href="#keuzehulp" class="btn">Start de keuzehulp</a>
-          <a href="#soorten" class="btn btn-ghost">Bekijk steensoorten</a>
+          <a href="#contact" class="btn">Contact</a>
+          <a href="#soorten" class="btn btn-ghost">Bekijk ons aanbod</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -57,6 +65,8 @@
       </div>
     </div>
   </section>
+    <div class="hero-spacer"></div>
+  </div>
 
   <!-- ===== STEENSOORTEN ===== -->
   <section id="soorten" class="section">
