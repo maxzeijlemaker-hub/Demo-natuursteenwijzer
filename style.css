@@ -97,9 +97,31 @@ a { color: inherit; text-decoration: none; }
   padding: 6px 14px; border-radius: 999px;
   font-size: 14px; font-weight: 600;
 }
-.slab-1 { left: 0; top: 40px; transform: rotate(-6deg); background: radial-gradient(circle at 30% 30%, #6f6c66 0 2px, transparent 3px) 0 0/14px 14px, radial-gradient(circle at 70% 60%, #d9d5cc 0 1.5px, transparent 2.5px) 0 0/11px 11px, #8e8a82; }
+/* Interactieve kaarten: vergroten bij hover, klikbaar */
+.slab {
+  transform: rotate(var(--r, 0deg)) scale(1);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  cursor: pointer;
+  flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 8px;
+}
+.slab:hover, .slab:focus-visible {
+  transform: rotate(0deg) scale(1.12) translateY(-10px);
+  z-index: 5;
+  box-shadow: 0 40px 80px rgba(0,0,0,.3);
+  outline: none;
+}
+.slab-cta {
+  font-style: normal; font-size: 13px; font-weight: 600;
+  background: var(--accent); color: #fff;
+  padding: 6px 14px; border-radius: 999px;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .25s, transform .25s;
+}
+.slab:hover .slab-cta, .slab:focus-visible .slab-cta { opacity: 1; transform: translateY(0); }
+
+.slab-1 { left: 0; top: 40px; --r: -6deg; background: radial-gradient(circle at 30% 30%, #6f6c66 0 2px, transparent 3px) 0 0/14px 14px, radial-gradient(circle at 70% 60%, #d9d5cc 0 1.5px, transparent 2.5px) 0 0/11px 11px, #8e8a82; }
 .slab-2 { left: 150px; top: 0; z-index: 2; background: linear-gradient(115deg, transparent 40%, rgba(150,150,150,.35) 42%, transparent 46%), linear-gradient(160deg, transparent 60%, rgba(170,160,150,.3) 62%, transparent 65%), #f3f1ed; }
-.slab-3 { left: 300px; top: 70px; transform: rotate(5deg); background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.08) 0 1px, transparent 2px) 0 0/6px 6px, #4b5560; }
+.slab-3 { left: 300px; top: 70px; --r: 5deg; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.08) 0 1px, transparent 2px) 0 0/6px 6px, #4b5560; }
 .slab-3 span { color: var(--tekst); }
 
 /* ===== Secties ===== */
@@ -177,3 +199,77 @@ select:focus, input:focus, textarea:focus { outline: 2px solid var(--accent); bo
 /* Footer */
 .footer { border-top: 1px solid var(--zand-donker); padding: 30px 0; font-size: 14px; color: var(--tekst-zacht); }
 .footer-inner { display: flex; justify-content: space-between; }
+
+/* ===== Renovaties-pagina (voor & na) ===== */
+.page-hero { background: var(--zand); padding: 80px 0 70px; }
+.back-link { display: inline-block; font-size: 15px; font-weight: 500; color: var(--tekst-zacht); margin-bottom: 28px; }
+.back-link:hover { color: var(--accent); }
+
+.stone-tabs { display: flex; gap: 12px; margin-top: 34px; }
+.stone-tabs a {
+  padding: 10px 22px; border-radius: 999px;
+  border: 1.5px solid var(--tekst); font-weight: 600; font-size: 15px;
+  transition: background .2s, color .2s;
+}
+.stone-tabs a:hover { background: var(--tekst); color: #fff; }
+
+.reno-section { padding: 90px 0; scroll-margin-top: 76px; border-bottom: 1px solid var(--zand-donker); }
+.reno-section:target .section-head h2 { color: var(--accent); }
+.reno-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+.reno-card { border: 1px solid var(--zand-donker); border-radius: var(--radius); overflow: hidden; }
+.reno-body { padding: 24px 26px 28px; }
+.reno-body p { color: var(--tekst-zacht); font-size: 16px; }
+.reno-meta { display: flex; gap: 22px; margin-top: 16px; font-size: 14px; color: var(--steen); }
+.reno-meta strong { display: block; font-size: 18px; color: var(--tekst); font-family: 'Fraunces', serif; }
+.reno-steps { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.reno-steps li { background: var(--zand); font-size: 13px; padding: 4px 12px; border-radius: 999px; color: var(--steen); }
+
+/* Voor/na-schuifregelaar */
+.ba { position: relative; height: 340px; --pos: 50%; user-select: none; }
+.ba-layer { position: absolute; inset: 0; }
+.ba-voor { clip-path: inset(0 calc(100% - var(--pos)) 0 0); filter: saturate(.55) brightness(.82) sepia(.35); }
+.ba-voor::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 90px 60px at 28% 35%, rgba(90,70,40,.45), transparent 70%),
+    radial-gradient(ellipse 70px 110px at 65% 70%, rgba(70,55,35,.4), transparent 70%),
+    radial-gradient(circle 40px at 80% 25%, rgba(60,50,40,.35), transparent 70%),
+    linear-gradient(32deg, transparent 48%, rgba(40,35,30,.35) 49%, transparent 50.5%),
+    linear-gradient(-58deg, transparent 60%, rgba(40,35,30,.3) 61%, transparent 62%);
+}
+.ba-handle {
+  position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px;
+  background: #fff; transform: translateX(-50%); pointer-events: none;
+  box-shadow: 0 0 12px rgba(0,0,0,.3);
+}
+.ba-handle::after {
+  content: "⇆"; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; color: var(--tekst);
+  display: grid; place-items: center; font-size: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+.ba-label {
+  position: absolute; top: 16px; padding: 5px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; pointer-events: none;
+}
+.ba-label-voor { left: 16px; background: rgba(43,42,39,.85); color: #fff; }
+.ba-label-na { right: 16px; background: rgba(255,255,255,.92); color: var(--tekst); }
+.ba-range {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: ew-resize; margin: 0;
+}
+
+/* Texturen voor de voor/na-vlakken */
+.tex-graniet   { background: radial-gradient(circle at 30% 30%, #55524c 0 2px, transparent 3px) 0 0/12px 12px, radial-gradient(circle at 70% 60%, #e2ded6 0 1.5px, transparent 2.5px) 0 0/9px 9px, #8e8a82; }
+.tex-graniet-zwart { background: radial-gradient(circle at 30% 30%, #6a6a6a 0 1.5px, transparent 2.5px) 0 0/10px 10px, radial-gradient(circle at 70% 60%, #bdbdbd 0 1px, transparent 2px) 0 0/13px 13px, #2a2a2b; }
+.tex-marmer    { background: linear-gradient(120deg, transparent 35%, rgba(140,140,140,.4) 37%, transparent 41%), linear-gradient(165deg, transparent 58%, rgba(170,160,150,.35) 60%, transparent 63%), #f3f1ed; }
+.tex-marmer-warm { background: linear-gradient(105deg, transparent 25%, rgba(180,150,110,.45) 27%, transparent 31%), linear-gradient(150deg, transparent 55%, rgba(160,140,120,.35) 57%, transparent 60%), #f1ebe1; }
+.tex-hardsteen { background: radial-gradient(circle, rgba(255,255,255,.08) 0 1px, transparent 2px) 0 0/6px 6px, #4b5560; }
+.tex-hardsteen-tegels { background: linear-gradient(90deg, rgba(0,0,0,.25) 0 2px, transparent 2px) 0 0/120px 120px, linear-gradient(0deg, rgba(0,0,0,.25) 0 2px, transparent 2px) 0 0/120px 120px, radial-gradient(circle, rgba(255,255,255,.08) 0 1px, transparent 2px) 0 0/6px 6px, #4b5560; }
+
+.mockup-note { margin-top: 18px; font-size: 14px; color: var(--tekst-zacht); }
+.cta-band { background: var(--steen-donker); color: #fff; padding: 80px 0; text-align: center; }
+.cta-band p { color: rgba(255,255,255,.7); margin: 12px 0 28px; }
