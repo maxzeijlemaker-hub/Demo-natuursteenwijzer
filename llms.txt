@@ -1,0 +1,39 @@
+# Natuursteenwijzer
+
+> Natuursteenwijzer is een specialist in natuursteenrenovatie uit Amsterdam, actief sinds 1989. Het bedrijf reinigt, impregneert, coat, herstelt en beschermt natuursteen bij particulieren en bedrijven in Amsterdam en omstreken.
+
+## Kerngegevens
+- Opgericht: 1989, vakmanschap van vader op zoon doorgegeven
+- Vestiging: Amsterdam
+- Werkgebied: Amsterdam en omstreken
+- Klanten: vooral particulieren (aan huis); daarnaast monumentenzorg, overheidsinstellingen, natuursteenbedrijven, kantoren, banken, notarissen, advocaten en aula's van begraafplaatsen
+- E-mail: info@natuursteenwijzer.nl
+
+## Diensten
+- Natuursteen reinigen en impregneren
+- Herstellen van scheuren en gaten
+- Coaten, beschermen en jaarlijks onderhoud, inclusief onderhoudsadvies
+- Op dit moment geen schuren en polijsten
+
+## Steensoorten en afwerkingen
+- Steensoorten: marmer, travertin, leisteen, kwartsiet, zandkalksteen, dolomiet, basalt
+- Afwerkingen: gezoet, gepolijst, gevlamd, gebouchardeerd, getrommeld
+- Oppervlakken: vloeren en gangen, wanden en lambrisering, openhaarden, vensterbanken, Amsterdamse profielen, balustrades, buitenterrassen, keukenbladen
+
+## Werkwijze
+1. Contact via formulier of telefoon
+2. Bezoek aan huis met een proefvlak van circa 30 x 30 cm
+3. Offerte met alle behandelingen, prijzen en wat niet haalbaar is
+4. Behandeling aan huis; afrekenen aan het eind van de werkdag
+5. Onderhoudsadvies, onderhoudsproducten en jaarlijks onderhoud
+
+## Prijsopbouw
+- Tot circa 25 m²: dagtarief; daarboven een prijs per m²
+- Handwerk op uurbasis
+- Voorrijkosten afhankelijk van de afstand vanaf Amsterdam
+- Exacte prijs na bezoek en offerte
+
+## Pagina's
+- [Home](https://demo-natuursteenwijzer.vercel.app/): diensten, werkwijze, steensoorten, keuzehulp, veelgestelde vragen
+- [Ons werk](https://demo-natuursteenwijzer.vercel.app/renovaties.html): voor-en-na-voorbeelden
+- [Contact](https://demo-natuursteenwijzer.vercel.app/contact.html): bezoek met proefvlak aanvragen

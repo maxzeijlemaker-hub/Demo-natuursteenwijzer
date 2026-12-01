@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://demo-natuursteenwijzer.vercel.app/sitemap.xml

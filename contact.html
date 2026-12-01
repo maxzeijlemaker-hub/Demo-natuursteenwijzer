@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact – Natuursteenwijzer</title>
-  <meta name="description" content="Neem contact op met Natuursteenwijzer voor het reinigen, herstellen en beschermen van je natuursteen.">
+  <title>Contact | Plan een bezoek met proefvlak | Natuursteenwijzer Amsterdam</title>
+  <meta name="description" content="Neem contact op met Natuursteenwijzer in Amsterdam. We komen langs, behandelen eerst een proefvlak en maken een heldere offerte voor het reinigen, herstellen of beschermen van je natuursteen.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://demo-natuursteenwijzer.vercel.app/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Natuursteenwijzer">
+  <meta property="og:title" content="Contact | Plan een bezoek met proefvlak | Natuursteenwijzer Amsterdam">
+  <meta property="og:description" content="Neem contact op met Natuursteenwijzer in Amsterdam. We komen langs, behandelen eerst een proefvlak en maken een heldere offerte voor het reinigen, herstellen of beschermen van je natuursteen.">
+  <meta property="og:url" content="https://demo-natuursteenwijzer.vercel.app/contact.html">
+  <meta property="og:image" content="https://demo-natuursteenwijzer.vercel.app/video/hero-poster.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -39,6 +48,8 @@
     </div>
   </header>
 
+  <main id="inhoud">
+
   <!-- ===== CONTACT-HERO ===== -->
   <section class="contact-hero">
     <div class="container contact-hero-inner">
@@ -59,6 +70,7 @@
           <a href="#formulier" class="btn-outline-3d">Plan een bezoek aan huis</a>
         </div>
 
+        <p class="contact-trust">Sinds 1989 · Werkt in opdracht van monumentenzorg · Verzekerd</p>
         <div class="social-buttons">
           <a href="#" class="btn-square" aria-label="LinkedIn">in</a>
           <a href="#" class="btn-square" aria-label="Instagram">IG</a>
@@ -67,7 +79,7 @@
       </div>
 
       <figure class="contact-photo">
-        <img src="images/team.jpg" alt="Het team van Natuursteenwijzer">
+        <img src="images/team.jpg" alt="Het team van Natuursteenwijzer in Amsterdam" width="1400" height="859">
       </figure>
     </div>
   </section>
@@ -98,12 +110,14 @@
           <option>Jaarlijks onderhoud</option>
           <option>Iets anders</option>
         </select>
-        <textarea rows="5" placeholder="Welke steen, waar ligt hij en wat wil je verhelpen?" required></textarea>
+        <textarea id="bericht" rows="5" placeholder="Welke steen, waar ligt hij en wat wil je verhelpen?" required></textarea>
         <button type="submit" class="btn btn-3d">Verstuur je vraag →</button>
         <p class="form-note" hidden>Dit formulier is nog een voorbeeld en verstuurt nog niets.</p>
       </form>
     </div>
   </section>
+
+  </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
@@ -143,5 +157,18 @@
       <span>Amsterdam en omstreken</span>
     </div>
   </footer>
+  <script>
+    // Advies uit de keuzehulp alvast invullen, zodat je verder kunt waar je gebleven was
+    (function () {
+      var advies = new URLSearchParams(location.search).get('advies');
+      if (!advies) return;
+      var veld = document.getElementById('bericht');
+      veld.value = 'Uit de keuzehulp kwam dit advies: ' + advies + '. Ik wil graag een bezoek met proefvlak plannen.\n\n';
+      var note = document.createElement('p');
+      note.className = 'prefill-note';
+      note.textContent = 'Goed bezig! Je advies uit de keuzehulp staat al in je bericht.';
+      veld.parentNode.insertBefore(note, veld);
+    })();
+  </script>
 </body>
 </html>
