@@ -11,22 +11,29 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
+
+  <!-- ===== TOPBALK ===== -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Gratis en onafhankelijk natuursteenadvies in Amsterdam en omstreken</span>
+      <a href="mailto:info@natuursteenwijzer.nl">info@natuursteenwijzer.nl</a>
+    </div>
+  </div>
 
   <!-- ===== NAVIGATIE ===== -->
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#" class="logo">
+      <a href="index.html" class="logo">
         <img src="images/logo-mark.svg" class="logo-mark" alt="" width="40" height="40">
         <span class="logo-text">natuursteen<strong>wijzer</strong></span>
       </a>
       <nav>
+        <a href="#top" class="active" aria-current="page">Home</a>
+        <a href="#over-ons">Wie zijn wij</a>
+        <a href="renovaties.html">Ons werk</a>
         <a href="#soorten">Steensoorten</a>
-        <a href="#toepassingen">Toepassingen</a>
         <a href="#keuzehulp">Keuzehulp</a>
-        <a href="#onderhoud">Onderhoud</a>
-        <a href="renovaties.html">Voor &amp; na</a>
-        <a href="#over-ons">Over ons</a>
         <a href="contact.html" class="btn btn-small">Contact</a>
       </nav>
     </div>
@@ -69,12 +76,66 @@
     <div class="hero-spacer"></div>
   </div>
 
-  <!-- ===== STEENSOORTEN ===== -->
-  <section id="soorten" class="section">
+  <!-- ===== SPECIALIST + WAAROM JE ONS KIEST ===== -->
+  <section id="waarom" class="section">
+    <div class="container">
+      <div class="intro-split">
+        <h2>Dé natuursteenspecialist van Amsterdam en omstreken.</h2>
+        <div>
+          <p class="lead">Of het nu gaat om een nieuw keukenblad, een marmeren badkamer of een terras dat weer moet stralen: wij helpen je de juiste steen te kiezen en zorgen dat het goed komt.</p>
+          <a href="contact.html" class="btn">Kom langs voor advies!</a>
+        </div>
+      </div>
+
+      <p class="eyebrow usp-kop">Waarom je ons kiest</p>
+      <div class="usp-grid">
+        <div class="usp"><span class="usp-icoon">1</span><h3>Gratis advies aan huis</h3><p>We komen bij je langs, bekijken de ruimte en denken met je mee. Zonder kosten of verplichtingen.</p></div>
+        <div class="usp"><span class="usp-icoon">2</span><h3>Volledige ontzorging</h3><p>Van de eerste vraag tot de laatste afwerking: wij regelen het, jij geniet van het resultaat.</p></div>
+        <div class="usp"><span class="usp-icoon">3</span><h3>Eerlijk advies en maatwerk</h3><p>We adviseren wat bij jou past, ook als dat een eenvoudigere of goedkopere steen is.</p></div>
+        <div class="usp"><span class="usp-icoon">4</span><h3>Vakkundig &amp; betrouwbaar</h3><p>We werken met ervaren vakmensen die natuursteen door en door kennen.</p></div>
+        <div class="usp"><span class="usp-icoon">5</span><h3>Alles onder één dak!</h3><p>Advies, steenkeuze, plaatsing, renovatie en onderhoud. Eén aanspreekpunt voor alles.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ONZE DIENSTEN ===== -->
+  <section id="diensten" class="section section-dark">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Steensoorten</p>
-        <h2>De bekendste natuursteensoorten op een rij</h2>
+        <p class="eyebrow">Wat we doen</p>
+        <h2>Onze diensten</h2>
+      </div>
+      <div class="grid-3">
+        <a href="contact.html" class="dienst">
+          <span class="dienst-nr">01</span>
+          <h3>Advies &amp; begeleiding</h3>
+          <p>Samen zoeken we uit welke steen past bij je ruimte, je gebruik en je budget. Met de keuzehulp of persoonlijk.</p>
+          <span class="dienst-link">Meer weten →</span>
+        </a>
+        <a href="index.html#soorten" class="dienst">
+          <span class="dienst-nr">02</span>
+          <h3>Steenkeuze op maat</h3>
+          <p>Graniet, marmer, hardsteen of kwartsiet: we helpen je kiezen uit stalen en adviseren over afwerking en maatvoering.</p>
+          <span class="dienst-link">Bekijk steensoorten →</span>
+        </a>
+        <a href="renovaties.html" class="dienst">
+          <span class="dienst-nr">03</span>
+          <h3>Renovatie, onderhoud &amp; nazorg</h3>
+          <p>Doffe vloer of vlekken in je keukenblad? We reinigen, polijsten en beschermen je steen zodat hij weer straalt.</p>
+          <span class="dienst-link">Bekijk ons werk →</span>
+        </a>
+      </div>
+      <div class="center-cta"><a href="contact.html#formulier" class="btn">Bekijk onze werkwijze</a></div>
+    </div>
+  </section>
+
+  <!-- ===== STEENSOORTEN ===== -->
+  <section id="soorten" class="section section-tinted">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Ons aanbod</p>
+        <h2>Steensoorten</h2>
+        <p class="lead">Van stoer graniet tot zacht glanzend marmer: dit zijn de steensoorten waar we je het vaakst mee helpen.</p>
       </div>
 
       <div class="grid-3">
@@ -123,41 +184,8 @@
     </div>
   </section>
 
-  <!-- ===== TOEPASSINGEN ===== -->
-  <section id="toepassingen" class="section section-tinted">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Toepassingen</p>
-        <h2>Waar wil je natuursteen gebruiken?</h2>
-      </div>
-
-      <div class="grid-4">
-        <div class="use-card">
-          <span class="use-icon">◼</span>
-          <h3>Keuken</h3>
-          <p>Werkbladen, spatwanden en eilanden. Kies voor hard en vlekbestendig.</p>
-        </div>
-        <div class="use-card">
-          <span class="use-icon">◆</span>
-          <h3>Badkamer</h3>
-          <p>Wastafels, wanden en vloeren. Let op stroefheid en waterbestendigheid.</p>
-        </div>
-        <div class="use-card">
-          <span class="use-icon">▲</span>
-          <h3>Vloeren</h3>
-          <p>Tegels en platen voor binnen. Slijtvastheid is hier het belangrijkst.</p>
-        </div>
-        <div class="use-card">
-          <span class="use-icon">●</span>
-          <h3>Tuin &amp; terras</h3>
-          <p>Terrastegels, traptreden en muren. Vorstbestendigheid is een must.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== KEUZEHULP ===== -->
-  <section id="keuzehulp" class="section section-tinted">
+  <section id="keuzehulp" class="section">
     <div class="container keuzehulp">
       <div>
         <p class="eyebrow">Keuzehulp</p>
@@ -191,23 +219,8 @@
     </div>
   </section>
 
-  <!-- ===== ONDERHOUD ===== -->
-  <section id="onderhoud" class="section section-dark">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Onderhoud</p>
-        <h2>Zo blijft je natuursteen mooi</h2>
-      </div>
-      <div class="grid-3">
-        <div class="tip"><span class="tip-nr">01</span><h3>Impregneer op tijd</h3><p>Een impregneermiddel beschermt de steen tegen vlekken. Herhaal dit afhankelijk van gebruik en steensoort.</p></div>
-        <div class="tip"><span class="tip-nr">02</span><h3>Gebruik pH-neutraal</h3><p>Zure of agressieve schoonmaakmiddelen kunnen de steen dof maken. Kies een middel speciaal voor natuursteen.</p></div>
-        <div class="tip"><span class="tip-nr">03</span><h3>Veeg morsen direct op</h3><p>Wijn, citroensap en olie trekken snel in. Even direct afnemen voorkomt de meeste vlekken.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== OVER ONS ===== -->
-  <section id="over-ons" class="section">
+  <!-- ===== WIE ZIJN WIJ ===== -->
+  <section id="over-ons" class="section section-tinted">
     <div class="container over-ons">
       <figure class="over-foto">
         <img src="images/team.jpg" alt="De mensen achter Natuursteenwijzer" loading="lazy">
@@ -215,7 +228,7 @@
       </figure>
       <div class="over-tekst">
         <p class="eyebrow">Over ons</p>
-        <h2>De mensen achter Natuursteenwijzer</h2>
+        <h2>Wie zijn wij</h2>
         <p class="lead">Wij geloven dat de juiste steen begint met een goed gesprek. Daarom kijken we eerst naar jouw project, je wensen en je budget, en pas daarna naar de steen.</p>
         <ul class="over-punten">
           <li><strong>Persoonlijk</strong>Je spreekt altijd direct met ons, zonder tussenpersonen.</li>
@@ -227,20 +240,88 @@
     </div>
   </section>
 
-  <!-- ===== CONTACT (doorverwijzing) ===== -->
-  <section id="contact" class="cta-band">
+  <!-- ===== TEVREDEN KLANTEN ===== -->
+  <section id="reviews" class="section">
     <div class="container">
-      <h2>Vraag over natuursteen?</h2>
-      <p>Stuur ons je vraag of plan een adviesgesprek. We denken graag met je mee.</p>
-      <a href="contact.html" class="btn">Neem contact op</a>
+      <div class="section-head center">
+        <p class="eyebrow">Ervaringen</p>
+        <h2>Tevreden klanten</h2>
+      </div>
+      <div class="review-leeg">
+        <img src="images/logo-mark.svg" alt="" width="56" height="56">
+        <h3>Hier komen binnenkort de ervaringen van onze klanten.</h3>
+        <p>Heb je ons al eens ingeschakeld? We horen graag hoe je het vond.</p>
+        <a href="contact.html" class="btn">Deel jouw ervaring</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section contact-blok">
+    <div class="container contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Je nieuwe natuursteen bespreken?</h2>
+        <p class="lead">Vertel ons over je project. We nemen snel contact met je op voor een vrijblijvend adviesgesprek.</p>
+        <ul class="contact-gegevens">
+          <li><strong>E-mail</strong><a href="mailto:info@natuursteenwijzer.nl">info@natuursteenwijzer.nl</a></li>
+          <li><strong>Werkgebied</strong>Amsterdam en omstreken</li>
+        </ul>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); this.querySelector('.form-note').hidden = false;">
+        <div class="form-rij">
+          <input type="text" placeholder="Voornaam" required>
+          <input type="text" placeholder="Achternaam" required>
+        </div>
+        <div class="form-rij">
+          <input type="email" placeholder="E-mail" required>
+          <input type="tel" placeholder="Telefoon">
+        </div>
+        <input type="text" placeholder="Adres">
+        <input type="text" placeholder="Onderwerp">
+        <textarea rows="4" placeholder="Typ je bericht hier..." required></textarea>
+        <button type="submit" class="btn">Versturen</button>
+        <p class="form-note" hidden>Bedankt! Dit formulier is nog een voorbeeld en verstuurt nog niets.</p>
+      </form>
     </div>
   </section>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© 2026 Natuursteenwijzer</span>
-      <span>Onafhankelijk advies over natuursteen</span>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo logo-licht">
+          <img src="images/logo-mark-licht.svg" class="logo-mark" alt="" width="40" height="40">
+          <span class="logo-text">natuursteen<strong>wijzer</strong></span>
+        </a>
+        <p>Onafhankelijk advies over natuursteen. Zodat kiezen voelt als een feestje in plaats van een opgave.</p>
+      </div>
+      <div>
+        <h4>Navigatie</h4>
+        <a href="index.html#over-ons">Wie zijn wij</a>
+        <a href="renovaties.html">Ons werk</a>
+        <a href="index.html#soorten">Steensoorten</a>
+        <a href="index.html#keuzehulp">Keuzehulp</a>
+      </div>
+      <div>
+        <h4>Diensten</h4>
+        <a href="index.html#diensten">Advies &amp; begeleiding</a>
+        <a href="index.html#diensten">Steenkeuze op maat</a>
+        <a href="index.html#diensten">Renovatie &amp; onderhoud</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:info@natuursteenwijzer.nl">info@natuursteenwijzer.nl</a>
+        <a href="contact.html">Plan een adviesgesprek</a>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 natuursteenwijzer</span>
+      <span>Amsterdam en omstreken</span>
     </div>
   </footer>
 
