@@ -25,7 +25,7 @@
   <!-- ===== TOPBALK ===== -->
   <div class="topbar">
     <div class="container topbar-inner">
-      <span>Natuursteenrenovatie sinds 1989 · Amsterdam en omstreken</span>
+      <span>Natuursteenrenovatie sinds 1989<span class="topbar-extra"> · Amsterdam en omstreken</span></span>
       <a href="mailto:info@natuursteenwijzer.nl">info@natuursteenwijzer.nl</a>
     </div>
   </div>
@@ -37,7 +37,10 @@
         <img src="images/logo-mark.svg" class="logo-mark" alt="" width="40" height="40">
         <span class="logo-text">natuursteen<strong>wijzer</strong></span>
       </a>
-      <nav>
+      <button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="hoofdmenu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="hoofdmenu">
         <a href="index.html">Home</a>
         <a href="index.html#over-ons">Wie zijn wij</a>
         <a href="renovaties.html">Ons werk</a>
@@ -168,6 +171,20 @@
       note.className = 'prefill-note';
       note.textContent = 'Goed bezig! Je advies uit de keuzehulp staat al in je bericht.';
       veld.parentNode.insertBefore(note, veld);
+    })();
+  </script>
+  <script>
+    // Mobiel menu openen en sluiten
+    (function () {
+      var knop = document.querySelector('.nav-toggle'), menu = document.getElementById('hoofdmenu');
+      if (!knop) return;
+      function zet(open) {
+        document.body.classList.toggle('menu-open', open);
+        knop.setAttribute('aria-expanded', open);
+        knop.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+      }
+      knop.addEventListener('click', function () { zet(!document.body.classList.contains('menu-open')); });
+      menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { zet(false); }); });
     })();
   </script>
 </body>

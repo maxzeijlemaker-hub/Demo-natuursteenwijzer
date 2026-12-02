@@ -538,3 +538,130 @@ body { background: var(--krijt); }
 .faq-item p { padding: 0 0 20px; color: var(--tekst-zacht); font-size: 16px; }
 .contact-trust { margin-top: 22px; color: var(--salie); font-weight: 600; font-size: 15px; }
 .prefill-note { color: var(--bladgroen); font-weight: 600; font-size: 14px; margin-bottom: -8px; }
+
+/* =====================================================
+   MOBIEL EN TABLET
+   ===================================================== */
+.nav-toggle { display: none; }
+img, video { max-width: 100%; }
+
+/* --- Tablet (tot 1100px) --- */
+@media (max-width: 1100px) {
+  .container { padding: 0 28px; }
+  h1 { font-size: 48px; }
+  h2 { font-size: 36px; }
+  .section { padding: 80px 0; }
+  .usp-grid { grid-template-columns: repeat(3, 1fr); }
+  .stappen { grid-template-columns: repeat(3, 1fr); row-gap: 34px; }
+  .stappen li::after { display: none; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .hero-text { max-width: 640px; }
+  .intro-split, .over-ons, .keuzehulp, .contact, .faq-grid, .waar-grid, .contact-hero-inner { grid-template-columns: 1fr; gap: 44px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .trustbar-inner { grid-template-columns: repeat(2, 1fr); padding: 22px 28px; }
+
+  /* Hamburgermenu */
+  .nav-toggle {
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 46px; height: 46px; padding: 0 11px; border: none; border-radius: 14px;
+    background: var(--salie-licht); cursor: pointer;
+  }
+  .nav-toggle span { display: block; height: 3px; border-radius: 3px; background: var(--blauwsteen); transition: transform .25s, opacity .25s; }
+  .menu-open .nav-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
+  .menu-open .nav-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .nav nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: #fff; padding: 10px 28px 24px;
+    border-bottom: 1px solid var(--zand-donker);
+    box-shadow: 0 20px 40px rgba(51,71,91,.12);
+    display: none;
+  }
+  .menu-open .nav nav { display: flex; }
+  .nav nav a:not(.btn) { padding: 15px 0; border-bottom: 1px solid var(--zand-donker); font-size: 18px; }
+  .nav nav a.active { text-decoration: none; }
+  .nav nav .btn { margin-top: 18px; text-align: center; padding: 15px; font-size: 17px; }
+  .nav-inner { position: relative; }
+}
+
+/* --- Telefoon (tot 700px) --- */
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .container { padding: 0 20px; }
+  h1 { font-size: 38px; }
+  h2 { font-size: 30px; }
+  h3 { font-size: 20px; }
+  .lead { font-size: 17px; }
+  .section { padding: 64px 0; }
+  .section-head { margin-bottom: 32px; }
+
+  .topbar-inner { justify-content: center; height: 36px; font-size: 13px; }
+  .topbar-inner a, .topbar-extra { display: none; }
+  .nav-inner { height: 66px; }
+  .logo { font-size: 20px; }
+  .logo-mark { width: 34px; height: 34px; }
+  .nav nav { padding: 6px 20px 22px; }
+
+  /* Hero: korter, video blijft iets minder lang staan */
+  .hero-bg { top: 66px; height: calc(100svh - 66px); min-height: 520px; }
+  .hero { margin-top: calc(-100svh + 66px); min-height: calc(100svh - 66px); padding: 40px 0; }
+  .hero-spacer { height: 20vh; }
+  .hero-overlay { background: linear-gradient(180deg, rgba(31,45,60,.55) 0%, rgba(31,45,60,.85) 100%); }
+  .hero-buttons { flex-direction: column; align-items: stretch; }
+  .hero-buttons .btn { text-align: center; padding: 16px; }
+  .btn { padding: 15px 24px; }
+
+  .trustbar-inner { gap: 16px; padding: 20px; }
+  .trustbar strong { font-size: 17px; }
+  .trustbar span { font-size: 13px; }
+
+  .intro-split { margin-bottom: 44px; }
+  .usp-grid, .grid-3, .grid-4, .stappen, .reno-grid, .form-rij, .factbox { grid-template-columns: 1fr; }
+  .usp-grid { gap: 12px; }
+  .usp { display: grid; grid-template-columns: 42px 1fr; column-gap: 16px; padding: 20px; }
+  .usp h3 { margin: 0 0 4px; align-self: center; }
+  .usp p { grid-column: 2; }
+  .stappen { gap: 22px; }
+  .stappen li { display: grid; grid-template-columns: 46px 1fr; column-gap: 16px; }
+  .stappen h3 { margin: 10px 0 4px; }
+  .stappen p { grid-column: 2; }
+
+  .grid-4 .stone-card .swatch { height: 100px; }
+  .chips li { font-size: 14px; padding: 9px 14px; }
+
+  .quiz { padding: 24px 20px; border-radius: 26px; box-shadow: 0 0 0 7px var(--blauwsteen), 0 20px 40px rgba(51,71,91,.2); }
+  .quiz-q { font-size: 25px; }
+  .quiz-option { padding: 20px 10px; font-size: 15px; }
+
+  .over-swatch { right: -10px; bottom: -14px; }
+  .faq-item summary { font-size: 17px; }
+  .review-leeg { padding: 36px 22px; border-radius: 26px; }
+  .quiz, .contact-form { padding: 24px 20px; }
+  input, select, textarea { font-size: 16px; } /* voorkomt inzoomen op iPhone */
+
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom { flex-direction: column; gap: 6px; padding: 20px; }
+
+  /* Renovatiepagina */
+  .page-hero { padding: 50px 0; }
+  .stone-tabs { flex-wrap: wrap; }
+  .reno-section { padding: 60px 0; scroll-margin-top: 66px; }
+  .ba { height: 260px; }
+  .cta-band { padding: 64px 0; }
+
+  /* Contactpagina */
+  .contact-hero { padding: 56px 0 64px; }
+  .advice-card { flex-direction: column; align-items: stretch; text-align: left; }
+  .advice-card .btn { text-align: center; }
+  .contact-buttons { flex-direction: column; }
+  .btn-outline-3d { text-align: center; }
+  .contact-photo img { border-radius: 32px; aspect-ratio: 4 / 3; }
+}
+
+/* Raak-apparaten: geen hover-effecten die blijven "hangen" */
+@media (hover: none) {
+  .slab:hover, .usp:hover, .dienst:hover, .stone-card:hover, .quiz-option:hover { transform: none; }
+}
